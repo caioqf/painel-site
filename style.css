@@ -1,0 +1,6 @@
+:root{color-scheme:light dark}
+body{font:16px/1.6 system-ui,sans-serif;max-width:44rem;margin:0 auto;padding:1.5rem}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;border-bottom:1px solid #8884;padding-bottom:.75rem}
+.brand{font-weight:700;text-decoration:none;color:inherit}
+nav a{margin-right:1rem}
+footer{margin-top:3rem;border-top:1px solid #8884;padding-top:.75rem;font-size:.85rem;opacity:.7}
