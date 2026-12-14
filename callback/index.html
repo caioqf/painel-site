@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Cookin' AI: sign-in callback</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a class="brand" href="../">Cookin' AI</a></header>
+<main>
+<h1>Signing you in</h1>
+<p id="msg">Returning to the app on this computer…</p>
+<p><a id="go" hidden rel="noreferrer">Continue</a></p>
+</main>
+<footer>Cookin' AI, a personal tool. Not affiliated with TikTok or Instagram.</footer>
+<script>
+// Passes the OAuth answer back to the app running on the owner's computer. Nothing is stored or sent elsewhere.
+const from = new URLSearchParams(location.search);
+const network = (from.get("state") || "").split(".")[0];
+if (network === "instagram" || network === "tiktok") {
+  const to = new URLSearchParams();
+  for (const key of ["code", "state", "error", "error_description"]) if (from.has(key)) to.set(key, from.get(key));
+  const url = "http://localhost:3100/api/contas/" + network + "/retorno?" + to;
+  const link = document.getElementById("go");
+  link.href = url;
+  link.hidden = false;
+  location.replace(url);
+} else {
+  document.getElementById("msg").textContent = "This page only completes a sign-in started from the app. Nothing to do here.";
+}
+</script>
+</body>
+</html>
